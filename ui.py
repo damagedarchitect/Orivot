@@ -110,6 +110,25 @@ _BOTH = {'OBJECT', 'EDIT_MESH'}
 # ORIGIN SNAPS
 # ══════════════════════════════════════════════════════════════════════════════
 
+class VIEW3D_PT_orivot_workflow(_Panel, bpy.types.Panel):
+    orivot_icon = 'PROPERTIES'
+    bl_label = "Selection & Workflow"
+    bl_idname = "VIEW3D_PT_orivot_workflow"
+    bl_order = 0
+
+    def body(self, context):
+        from . import units
+        sc = context.scene
+        obj = context.active_object
+        if not obj or not obj.select_get():
+            self.layout.label(text="Select an object to inspect its dimensions and axes.")
+            return
+        col = self.layout.column(align=True)
+        col.label(text=f"Model · {obj.name} ({len(context.selected_objects)} selected)")
+        col.label(text="Dimensions · " + " × ".join(units.fmt_bu(sc, v) for v in obj.dimensions))
+        col.prop(sc, "orivot_preview_orientation", text="Origin axes")
+
+
 class VIEW3D_PT_orivot_origin(_Panel, bpy.types.Panel):
     bl_label = "Origin Snaps"
     bl_idname = "VIEW3D_PT_orivot_origin"
@@ -301,10 +320,10 @@ OBJECT_PANELS = ()
 SETTINGS_PANELS = (VIEW3D_PT_orivot_settings,)
 
 # What each edition shows (see tier.py). Order is the sidebar order.
-_FREE = {VIEW3D_PT_orivot_origin, VIEW3D_PT_orivot_quick, VIEW3D_PT_orivot_points,
+_FREE = {VIEW3D_PT_orivot_workflow, VIEW3D_PT_orivot_origin, VIEW3D_PT_orivot_quick, VIEW3D_PT_orivot_points,
          VIEW3D_PT_orivot_settings}
 _BASIC = _FREE | set()
-_ALL = ORIGIN_PANELS + OBJECT_PANELS + SETTINGS_PANELS
+_ALL = (VIEW3D_PT_orivot_workflow,) + ORIGIN_PANELS + OBJECT_PANELS + SETTINGS_PANELS
 CLASSES = tuple(c for c in _ALL if c in ((_FREE)))
 
 

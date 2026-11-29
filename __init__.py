@@ -4,7 +4,7 @@ bl_info = {
     "category": "Object",
     "description": ("Origin snapping to 39 exact points on any mesh: extreme sides, corners, edge midpoints, face centres and geometry / bounding-box / mass centres, plus 3D Cursor, World Zero and an Alt+Q pie menu."),
     "author": "DaMagedArchitect",
-    "version": (4, 3, 5),
+    "version": (4, 3, 8),
     "doc_url": "https://github.com/damagedarchitect/Orivot#readme",
     "tracker_url": "https://github.com/damagedarchitect/Orivot/issues",
 }
@@ -153,6 +153,10 @@ try:
     from . import measure           # 4.3: live sizes, distances, areas, volume (Pro)
 except ImportError:
     measure = None
+try:
+    from . import measure_tool      # 4.4: Measure tools: pick, surface path, section, ... (Pro)
+except ImportError:
+    measure_tool = None
 import sys
 
 
@@ -447,7 +451,7 @@ def register():
                          ("Assets", assets), ("Grids & Levels", grids),
                          ("Clearances", clearance), ("Smart Distribute", distribute),
                          ("Relations", relations), ("Frames", frames),
-                         ("Measure", measure),
+                         ("Measure", measure), ("Measure tools", measure_tool),
                          ("Line Snap", linesnap), ("Axis Transform", axistransform),
                          ("Orientation tools", orient), ("Fabrication", fab),
                          ("Curve Path", curvepath), ("Scene Snap", scenesnap),
@@ -485,7 +489,7 @@ def unregister():
         support.note(_exc)
     bpy.app.driver_namespace.pop("_orivot_active_tier", None)
     for _mod in (migrate, panelscroll, chain, collision, scenesnap, curvepath, fab, orient,
-                 axistransform, linesnap, measure, frames, relations, distribute, clearance, grids,
+                 axistransform, linesnap, measure_tool, measure, frames, relations, distribute, clearance, grids,
                  assets, importclean, siterebase, presets,
                  instances, scenehealth, printprep, cursor, ui, _help, units, support,
                  icons):  # reverse of registration order

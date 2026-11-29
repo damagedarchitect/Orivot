@@ -57,15 +57,19 @@ Orivot comes in four editions. Each one contains everything in the edition below
 | | **Free** | **Basic** | **Pro** | **Fabricator** |
 |---|:-:|:-:|:-:|:-:|
 | 39 snap points, centres, 3D Cursor / World Zero, Ground, Alt+Q pie | ✔ | ✔ | ✔ | ✔ |
+| Selection & Workflow: name, dimensions and origin axes of the selection | ✔ | ✔ | ✔ | ✔ |
 | Surface / vertex snapping, handles, Multi-Object, offsets, copy / paste | | ✔ | ✔ | ✔ |
 | 3D Cursor panel: object to cursor, cursor to box points | | ✔ | ✔ | ✔ |
 | 3D Print: orient, drop to bed, batch STL | | ✔ | ✔ | ✔ |
 | Scene Health report, instance offsets, use-case presets | | ✔ | ✔ | ✔ |
+| Object Health: open ends, gaps and bad faces on meshes and curves | | ✔ | ✔ | ✔ |
 | Object Snaps, Line Snap, Axis Transform, collision check | | | ✔ | ✔ |
-| Measure: sizes, gaps, areas, volume, viewport dimensions | | | ✔ | ✔ |
+| Measure on the real geometry (global / local / oriented), measure tools, saved measurements | | | ✔ | ✔ |
+| Sheet stock per object (MDF, acrylic, stainless), finished side and grain | | | ✔ | ✔ |
 | Grids & Levels, Clearances, Smart Distribute, Relations | | | ✔ | ✔ |
 | Frames & Trusses, Site Rebase, Import Cleanup, Save as Asset | | | ✔ | ✔ |
-| CNC cut files: nesting, kerf, dogbones, cut lists (DXF / SVG) | | | | ✔ |
+| CNC cut files: nesting per stock, kerf, dogbones, cut lists, sheet preview (DXF / SVG) | | | | ✔ |
+| Full-size installation templates, measurement schedules | | | | ✔ |
 | Drawings: plan / elevation / section with dimensions (DXF / SVG / PDF) | | | | ✔ |
 | Schedules: areas, materials, lengths, board order (XLSX / CSV) | | | | ✔ |
 | **Price** | free | AED 55 (~$15) | AED 145 (~$39)<br>launch **AED 125 (~$35)** | AED 239 (~$65)<br>launch **AED 185 (~$50)** |
@@ -121,7 +125,7 @@ Every panel open, Object Mode and Edit Mode. Click an edition to see it.
 </details>
 
 <details>
-<summary><b>Orivot Basic</b>: snapping, handles, Multi-Object, 3D Cursor, 3D Print, Scene Health</summary>
+<summary><b>Orivot Basic</b>: snapping, handles, Multi-Object, 3D Cursor, 3D Print, Scene and Object Health</summary>
 
 <table>
   <thead>

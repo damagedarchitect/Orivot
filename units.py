@@ -19,10 +19,26 @@ ITEMS = [('AUTO', "Auto", "Use the scene's units (Scene Properties › Units)"),
          ('FT', "ft", "Feet (drawing text as feet-inches)")]
 
 
+def mm_per_bu(scene):
+    o = getattr(scene, "orivot_fab_unit_override", 0.0)
+    if o and o > 0:
+        return o
+    return 1000.0 * scene.unit_settings.scale_length
+
+
 def code(scene):
     """The resolved output unit code: MM / CM / M / IN / FT."""
     us = scene.unit_settings
     return unitsys.resolve(getattr(scene, "orivot_units", "AUTO"), us.system, us.length_unit)
+
+
+def style(scene):
+    return getattr(scene, "orivot_units_imperial", "FRACTION")
+
+
+def fmt_bu(scene, v_bu):
+    """A length in Blender units as text in the output units."""
+    return unitsys.fmt(v_bu * mm_per_bu(scene), code(scene), style(scene))
 
 
 def draw(layout, scene):

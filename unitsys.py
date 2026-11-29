@@ -35,6 +35,44 @@ def resolve(code, system="METRIC", length_unit="MILLIMETERS"):
     return "MM"
 
 
+def to_unit(mm, code):
+    return mm / MM_PER[code]
+
+
+def _fraction(inches, denom):
+    neg = inches < 0
+    n = round(abs(inches) * denom)
+    whole, rem = divmod(n, denom)
+    d = denom
+    while rem and rem % 2 == 0 and d % 2 == 0:
+        rem //= 2
+        d //= 2
+    return neg, whole, rem, d
+
+
+def fmt(mm, code, style="DECIMAL", denom=16, decimals=None):
+    """A length in millimetres as drawing text in `code` units.
+
+    style 'DECIMAL'  -> 1250.0 mm, 12.375", 4.125'
+    style 'FRACTION' -> imperial only: 12 3/8", 1'-0 3/8" (FT shows feet-inches)
+    """
+    if code in IMPERIAL and style == "FRACTION":
+        inches = mm / 25.4
+        neg, whole, rem, d = _fraction(inches, denom)
+        sign = "-" if neg and (whole or rem) else ""
+        if code == "FT":
+            ft, inch = divmod(whole, 12)
+            frac = f" {rem}/{d}" if rem else ""
+            return f"{sign}{ft}'-{inch}{frac}\""
+        frac = f"{rem}/{d}" if rem else ""
+        if whole and frac:
+            return f'{sign}{whole} {frac}"'
+        return f'{sign}{frac or whole}"'
+    v = to_unit(mm, code)
+    nd = DECIMALS[code] if decimals is None else decimals
+    return f"{v:.{nd}f}{SUFFIX[code]}"
+
+
 def col(code):
     """Short column suffix for CSV headers: mm / cm / m / in / ft."""
     return code.lower()

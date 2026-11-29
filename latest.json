@@ -1,4 +1,4 @@
 {
-  "version": "4.3.5",
-  "notes": "Front is now -Y, as in Blender: every snap follows the Front Face Axis; a Fix button switches old +Y files."
+  "version": "4.3.8",
+  "notes": "Selection & Workflow panel (name, dimensions, origin axes) and a clearer Swap Left / Right."
 }

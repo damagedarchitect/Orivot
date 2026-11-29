@@ -1,5 +1,12 @@
 # Changelog - Orivot Free
 
+## 4.3.8
+
+- **Selection & Workflow** panel at the top of the sidebar: the active object's name, how many objects are selected, their dimensions in your units, and the Origin axes (Local / Global) setting.
+- **Swap Left / Right** has a clearer tooltip: off reads Left and Right as seen from the front, like Blender's Front view; on uses the object's own sides. Labels and snapped positions swap together.
+- The other 4.3.6–4.3.8 changes are in the paid editions: Measure on the real geometry with measure tools and saved measurements, Object Health, sheet stock, and many Fabricator export fixes.
+- Tested headless on Blender 5.3 (240 tests, every edition built and installed from its zip). No errors.
+
 ## 4.3.5
 
 - **Front is now −Y, as in Blender.** Blender's Front view (Numpad 1) looks from −Y with +X on the right. Up to 4.3.4 Orivot called +Y the Front and +X the Left, as if seen from behind. Now Front −Y, Back +Y, Left −X, Right +X, Top +Z.

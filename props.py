@@ -418,7 +418,8 @@ def _register_props():
     bpy.types.Scene.orivot_flip_left_right = bpy.props.BoolProperty(
         name="Flip Left/Right",
         default=False,
-        description="Swap the Left and Right labels on snap buttons to match your personal perspective (object-relative vs viewport-relative)",
+        description="Off: Left and Right as seen from the front, like Blender's Front view (Front -Y: Left -X, Right +X). "
+                    "On: the object's own left and right (Left +X, Right -X). Labels and snapped positions both swap",
         update=preview.origin_flip_left_right_update
     )
     bpy.types.Scene.orivot_hide_arrow_when_muted = bpy.props.BoolProperty(
