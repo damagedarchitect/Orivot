@@ -1,5 +1,11 @@
 # Changelog - Orivot Free
 
+## 4.3.9
+
+- No change to Orivot Free itself: only the version number.
+- The 4.3.9 changes are in the paid editions. Object Health finds T-junctions, crossing wires, slightly non-planar profiles, sliver triangles and Solidify Even Thickness on a flat sheet (Basic). It repairs them (Pro): weld, stitch T-junctions, split crossings, unify winding, seal solids, flatten, Rebuild Fill and Safe Solidify. Fabricator cut files no longer change when only the mesh's vertex order changes.
+- Tested headless on Blender 5.3 (248 tests, every edition built and installed from its zip). No errors.
+
 ## 4.3.8
 
 - **Selection & Workflow** panel at the top of the sidebar: the active object's name, how many objects are selected, their dimensions in your units, and the Origin axes (Local / Global) setting.

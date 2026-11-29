@@ -62,7 +62,8 @@ Orivot comes in four editions. Each one contains everything in the edition below
 | 3D Cursor panel: object to cursor, cursor to box points | | ✔ | ✔ | ✔ |
 | 3D Print: orient, drop to bed, batch STL | | ✔ | ✔ | ✔ |
 | Scene Health report, instance offsets, use-case presets | | ✔ | ✔ | ✔ |
-| Object Health: open ends, gaps and bad faces on meshes and curves | | ✔ | ✔ | ✔ |
+| Object Health: open ends, gaps, T-junctions, crossing wires, slivers and bad faces on meshes and curves | | ✔ | ✔ | ✔ |
+| Object Health repairs: weld, stitch, winding, seal, flatten, Rebuild Fill, Safe Solidify | | | ✔ | ✔ |
 | Object Snaps, Line Snap, Axis Transform, collision check | | | ✔ | ✔ |
 | Measure on the real geometry (global / local / oriented), measure tools, saved measurements | | | ✔ | ✔ |
 | Sheet stock per object (MDF, acrylic, stainless), finished side and grain | | | ✔ | ✔ |
