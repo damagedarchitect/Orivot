@@ -3,7 +3,7 @@
 ## 4.4.0
 
 - No change to Orivot Free itself: only the version number.
-- The 4.4.0 changes are in the paid editions. Fabricator: True Shape nesting packs parts by their real outline (notches, letters and curves interlock), measures every gap after packing and names the smallest in the report, and falls back to Rectangles with a warning; Machine profiles for Laser 3 mm and Router 8 / 10 mm. Pro: Import Illustrator SVG at real size, with CSS colours, compound paths split into parts and junk removed, one collection per colour. Basic: the Object Health list is grouped by object and issue type.
+- The 4.4.0 changes are in the paid editions. Fabricator: True Shape nesting packs parts by their real outline (notches, letters and curves interlock), measures every gap after packing and names the smallest in the report, and falls back to Rectangles with a warning; Machine profiles for Laser 3 mm and Router 8 / 10 mm. Pro: Import Illustrator SVG at real size, with CSS colours, compound paths split into parts and junk removed, one collection per colour. Basic: the Object Health list is grouped by object and issue type. Drawings: DXF drawings carry the same dimensions and angle labels as the PDF / SVG sheet, sized for its scale.
 - Tested headless on Blender 5.0 and 5.3 (259 tests, every edition built and installed from its zip). No errors.
 
 ## 4.3.9
