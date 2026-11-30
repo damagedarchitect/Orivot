@@ -4,7 +4,7 @@ bl_info = {
     "category": "Object",
     "description": ("Origin snapping to 39 exact points on any mesh: extreme sides, corners, edge midpoints, face centres and geometry / bounding-box / mass centres, plus 3D Cursor, World Zero and an Alt+Q pie menu."),
     "author": "DaMagedArchitect",
-    "version": (4, 3, 9),
+    "version": (4, 4, 0),
     "doc_url": "https://github.com/damagedarchitect/Orivot#readme",
     "tracker_url": "https://github.com/damagedarchitect/Orivot/issues",
 }
