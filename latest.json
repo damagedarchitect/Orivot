@@ -1,4 +1,4 @@
 {
-  "version": "4.4.0",
-  "notes": "Free: version only. Paid editions: True Shape nesting with a measured gap, machine profiles, Import Illustrator SVG, grouped Object Health."
+  "version": "4.5.0",
+  "notes": "Free: Multi-Object snaps with an empty scope act on nothing. Paid editions: Repair Kit with Retopo Faces, switchable Object Health markers, all-or-nothing cut file export."
 }

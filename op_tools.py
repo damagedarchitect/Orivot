@@ -37,7 +37,7 @@ class OrivotProNamedGroup(bpy.types.PropertyGroup):
     name       : bpy.props.StringProperty(name="Group Name", default="Group")
     object_names: bpy.props.StringProperty(
         name="Objects",
-        description="Comma-separated object names (persists with .blend file)"
+        description="Object names (a JSON list since 4.5.0; older groups are comma-joined)"
     )
 
 

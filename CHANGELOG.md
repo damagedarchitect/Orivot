@@ -1,5 +1,11 @@
 # Changelog - Orivot Free
 
+## 4.5.0
+
+- **Multi-Object** snaps with an empty scope act on nothing. With no collection chosen, or an empty custom list, they used to move the active object's origin while the panel asked for a collection or objects.
+- The other 4.5.0 changes are in the paid editions. Pro: a Repair Kit under Object Health runs every mesh repair on the selection without a scan, with Retopo Faces (rebuilds a flat piece inside its own outline, so cut files do not change); Weld no longer joins closed parts that only touch. Basic: Object Health's red markers switch off at once. Pro: Named Groups keep names with commas; Scene Health fixes in one button. Fabricator: cut files are written all or nothing, and the cut list shows placed / unplaced parts.
+- Tested headless on Blender 4.5 LTS and 5.3 (275 tests each, every edition built and installed from its zip). No errors.
+
 ## 4.4.0
 
 - No change to Orivot Free itself: only the version number.

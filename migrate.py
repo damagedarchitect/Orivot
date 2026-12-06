@@ -200,12 +200,37 @@ def _cursor_target(sc):
     return 0
 
 
+def _pack_gap_mm(sc):
+    """4.4.0 (close-out): Flat-pack Gap is in mm. A file saved with the old "Pack Gap" in
+    Blender units (Orivot "orivot_fab_pack_gap", PivotForge "pivotforge_fab_pack_gap") gets
+    it converted once with the scene's own mm per Blender unit; the old key is removed."""
+    if not hasattr(sc, "orivot_fab_pack_gap_mm"):
+        return 0                                   # no Fabricator in this edition
+    old = None
+    for key in ("orivot_fab_pack_gap", "pivotforge_fab_pack_gap"):
+        v = _take(sc, key)
+        if old is None and isinstance(v, (int, float)):
+            old = float(v)
+    if old is None:
+        return 0
+    if any("orivot_fab_pack_gap_mm" in g.keys() for g in (sc, _sys(sc))):
+        return 0                                   # set in mm already: keep it
+    try:
+        from . import units
+        sc.orivot_fab_pack_gap_mm = max(0.0, old * units.mm_per_bu(sc))
+        return 1
+    except Exception as _exc:
+        support.note(_exc)
+        return 0
+
+
 def migrate_all():
     """Returns how many items were carried over (0 for an Orivot-only file)."""
     n = 0
     for sc in bpy.data.scenes:
         if sc.library is None:
             n += _cursor_target(sc)
+            n += _pack_gap_mm(sc)
     for ob in bpy.data.objects:
         if ob.library is not None:
             continue

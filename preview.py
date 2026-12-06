@@ -599,6 +599,18 @@ def _any_affected_mesh(context):
         return False
 
 
+def collection_targets(context, col):
+    """Meshes a Multi-Object collection scope acts on (the panel counts the same list).
+    all_objects: child collections count too (up to 4.1 only direct members did); objects
+    outside this view layer (excluded collections) and linked objects cannot be edited here.
+    No collection chosen = nothing (4.5.0: it used to fall back to the active object)."""
+    if not col:
+        return []
+    vl_objects = context.view_layer.objects
+    return [obj for obj in col.all_objects
+            if obj.type == 'MESH' and obj.library is None and obj.name in vl_objects]
+
+
 def get_affected_objects(context):
     """Return list of objects to be affected based on current settings.
 
@@ -624,23 +636,12 @@ def get_affected_objects(context):
                 obj = vl_objects.get(item.name)
             if obj and obj.name in vl_objects and obj.type == 'MESH' and obj.library is None:
                 result.append(obj)
-        # Fallback: custom list empty → use active object
-        if not result:
-            obj = context.active_object
-            return [obj] if obj and obj.type == 'MESH' and obj.library is None else []
+        # 4.5.0: an empty list acts on nothing (the panel asks for objects). Up to 4.4 it
+        # silently moved the active object's origin while the panel said "List is empty"
         return result
 
     elif affect_target == 'COLLECTION':
-        col = scene.orivot_mo_target_collection
-        if not col:
-            # No collection chosen → fallback to active object
-            obj = context.active_object
-            return [obj] if obj and obj.type == 'MESH' and obj.library is None else []
-        vl_objects = context.view_layer.objects
-        # all_objects: child collections count too (up to 4.1 only direct members did);
-        # objects outside this view layer (excluded collections) cannot be edited here
-        return [obj for obj in col.all_objects
-                if obj.type == 'MESH' and obj.library is None and obj.name in vl_objects]
+        return collection_targets(context, scene.orivot_mo_target_collection)
 
     else:  # ALL_SELECTED (default) — auto-MMO: all selected when multiple, active when single
         selected_meshes = [obj for obj in context.selected_objects

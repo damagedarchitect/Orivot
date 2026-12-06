@@ -4,7 +4,7 @@ bl_info = {
     "category": "Object",
     "description": ("Origin snapping to 39 exact points on any mesh: extreme sides, corners, edge midpoints, face centres and geometry / bounding-box / mass centres, plus 3D Cursor, World Zero and an Alt+Q pie menu."),
     "author": "DaMagedArchitect",
-    "version": (4, 4, 0),
+    "version": (4, 5, 0),
     "doc_url": "https://github.com/damagedarchitect/Orivot#readme",
     "tracker_url": "https://github.com/damagedarchitect/Orivot/issues",
 }
@@ -297,12 +297,19 @@ def _on_load_post(*args):
     for _mod, _fn in ((linesnap, "reset_transient"), (axistransform, "reset_transient"),
                       (curvepath, "reset_transient"), (scenesnap, "reset_transient"),
                       (collision, "reset_transient"), (panelscroll, "reset_state"),
-                      (clearance, "reset_transient"), (measure, "reset_transient")):
+                      (clearance, "reset_transient"), (measure, "on_file_load")):
         if _mod is not None:
             try:
                 getattr(_mod, _fn)()
             except Exception as _exc:
                 support.note(_exc)
+    try:                                    # 4.5.0: Object Health list + red markers
+        from . import objecthealth as _oh
+        _oh.on_file_load()
+    except ImportError:
+        pass
+    except Exception as _exc:
+        support.note(_exc)
 
     # Clear Orivot Place transient state
     place.clear_snap_history()
