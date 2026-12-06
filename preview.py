@@ -192,69 +192,11 @@ _MOM = {"pass": None, "val": False}
 
 
 # ---------------- Preview management (cache + handlers) ----------------
-def draw_outliner_axis_indicators():
-    """POST_PIXEL callback on the Outliner: draw a small coloured dot next to
-    each object whose committed front-axis is non-default.
-
-    The dot colour matches the axis: -Y (default) → grey (suppressed), +Y → cyan,
-    +Z → green, -Z → magenta, +X → orange, -X → blue.  A grey dot would clutter
-    the outliner, so objects using the Blender-default LOCAL_Y_NEG get nothing.
-
-    The callback is very cheap: it only fires when the Outliner is redrawn
-    (user scrolling, scene change) and does a single font.draw() per marked object
-    rather than geometry batches.
-    """
-    try:
-        import blf
-        ctx = bpy.context
-        if ctx is None:
-            return
-        # Only run when objects carry the custom prop
-        marked = {}
-        for obj in bpy.data.objects:
-            fa = obj.get('orivot_front_axis')
-            if fa and fa != common.DEFAULT_FRONT_AXIS:
-                marked[obj.name] = fa
-
-        if not marked:
-            return
-
-        AXIS_COLORS = {
-            'LOCAL_Y_POS': (0.2, 0.9, 0.9, 1.0),   # cyan
-            'LOCAL_Z_POS': (0.4, 0.9, 0.2, 1.0),   # green
-            'LOCAL_Z_NEG': (0.9, 0.2, 0.8, 1.0),   # magenta
-            'LOCAL_X_POS': (1.0, 0.55, 0.1, 1.0),  # orange
-            'LOCAL_X_NEG': (0.2, 0.5,  1.0, 1.0),  # blue
-        }
-        AXIS_LABELS = {
-            'LOCAL_Y_POS': '+Y', 'LOCAL_Z_POS': '+Z', 'LOCAL_Z_NEG': '−Z',
-            'LOCAL_X_POS': '+X', 'LOCAL_X_NEG': '−X',
-        }
-
-        region = ctx.region
-        if not region or region.width < 10:
-            return
-
-        font_id = 0
-        blf.size(font_id, 10)
-        x_pos = region.width - 28  # right-aligned, inside the outliner column
-
-        # Walk the visible tree — we can only approximate row positions without
-        # direct outliner RNA access, so we draw a legend stripe at top-right instead,
-        # listing non-default objects: name  axis-label  coloured dot.
-        y = region.height - 22
-        for name, fa in list(marked.items()):
-            if y < 8:
-                break
-            color = AXIS_COLORS.get(fa, (0.8, 0.8, 0.8, 1.0))
-            label = AXIS_LABELS.get(fa, fa[-1])
-            blf.color(font_id, *color)
-            blf.position(font_id, x_pos, y, 0)
-            blf.draw(font_id, label)
-            y -= 14
-    except Exception as _exc:
-        support.note(_exc)
-        pass  # never crash the outliner
+# 4.5.0: the Outliner front-axis stripe is gone. It scanned every object on each
+# Outliner redraw and drew bare axis labels (no object names) over the Outliner's
+# own restriction toggles. The sidebar's Front row shows the active object's axis
+# and warns when it is not pinned. remove_handlers() still clears a handler a
+# 4.4 install may have left during an in-session update.
 
 
 def ensure_handle_draw():
@@ -275,9 +217,6 @@ def ensure_handlers():
     if state._draw_handler_2d is None:
         state._draw_handler_2d = bpy.types.SpaceView3D.draw_handler_add(
             draw_handle_shapes_2d, (), 'WINDOW', 'POST_PIXEL')
-    if state._draw_handler_outliner is None:
-        state._draw_handler_outliner = bpy.types.SpaceOutliner.draw_handler_add(
-            draw_outliner_axis_indicators, (), 'WINDOW', 'POST_PIXEL')
 
 
 def remove_handlers():

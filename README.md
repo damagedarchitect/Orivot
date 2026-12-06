@@ -38,7 +38,7 @@ Everything lives in the **Orivot** tab of the 3D Viewport sidebar (N).
 
 ## Install
 
-Requires **Blender 4.5 LTS or newer**. Tested on 4.5 LTS and 5.2 LTS.
+Requires **Blender 4.5 LTS or newer**. Tested on 4.5 LTS, 5.0 and 5.3.
 
 1. Download `orivot_free-<version>.zip` from [Releases](../../releases). Don't unzip it.
 2. In Blender, open **Edit ▸ Preferences ▸ Get Extensions**, then choose **⌄ ▸ Install from Disk...** and pick the zip.
@@ -58,12 +58,13 @@ Orivot comes in four editions. Each one contains everything in the edition below
 |---|:-:|:-:|:-:|:-:|
 | 39 snap points, centres, 3D Cursor / World Zero, Ground, Alt+Q pie | ✔ | ✔ | ✔ | ✔ |
 | Selection & Workflow: name, dimensions and origin axes of the selection | ✔ | ✔ | ✔ | ✔ |
-| Surface / vertex snapping, handles, Multi-Object, offsets, copy / paste | | ✔ | ✔ | ✔ |
+| Surface / vertex snapping, handles, Multi-Object (collections or a filtered custom list), offsets, copy / paste | | ✔ | ✔ | ✔ |
 | 3D Cursor panel: object to cursor, cursor to box points | | ✔ | ✔ | ✔ |
 | 3D Print: orient, drop to bed, batch STL | | ✔ | ✔ | ✔ |
 | Scene Health report, instance offsets, use-case presets | | ✔ | ✔ | ✔ |
 | Object Health: open ends, gaps, T-junctions, crossing wires, slivers and bad faces on meshes and curves | | ✔ | ✔ | ✔ |
-| Object Health repairs: weld, stitch, winding, seal, flatten, Rebuild Fill, Safe Solidify | | | ✔ | ✔ |
+| Object Health repairs: weld, stitch, winding, seal, flatten, Retopo Faces, Safe Solidify; one-button Scene Health fixes | | | ✔ | ✔ |
+| Repair Kit on the selection without a scan; **Remesh** messy scanned, AI-generated or cloth meshes into clean quads or triangles (Voxel / Quad Flow), with the surface area before and after | | | ✔ | ✔ |
 | Object Snaps, Line Snap, Axis Transform, collision check | | | ✔ | ✔ |
 | Measure on the real geometry (global / local / oriented), measure tools, saved measurements | | | ✔ | ✔ |
 | Sheet stock per object (MDF, acrylic, stainless), finished side and grain | | | ✔ | ✔ |
@@ -71,9 +72,9 @@ Orivot comes in four editions. Each one contains everything in the edition below
 | Frames & Trusses, Site Rebase, Import Cleanup, Save as Asset | | | ✔ | ✔ |
 | CNC cut files: nesting per stock, kerf, dogbones, cut lists, sheet preview (DXF / SVG) | | | | ✔ |
 | Full-size installation templates, measurement schedules | | | | ✔ |
-| Drawings: plan / elevation / section with dimensions (DXF / SVG / PDF) | | | | ✔ |
+| Drawings: plan / elevation / section with dimensions (DXF / SVG / PDF); one drawing per collection, each with its own leave-out list | | | | ✔ |
 | Schedules: areas, materials, lengths, board order (XLSX / CSV) | | | | ✔ |
-| **Price** | free | AED 55 (~$15) | AED 145 (~$39)<br>launch **AED 125 (~$35)** | AED 239 (~$65)<br>launch **AED 185 (~$50)** |
+| **Price** | free | AED 55 (~$15) | AED 165 (~$45)<br>launch **AED 139 (~$38)** | AED 275 (~$75)<br>launch **AED 219 (~$60)** |
 
 Launch prices last until 31 Dec 2026. An upgrade costs the difference between the two prices. Owners of 4.2.5 Pro get Fabricator.
 

@@ -335,15 +335,8 @@ def _on_load_post(*args):
 
     # Remove GPU draw handlers — they hold closures that reference old data.
     # ensure_handlers() will re-add the 3D ones on the next depsgraph tick when
-    # the new file's preview activates. The outliner indicator is safe to
-    # re-add immediately (it only reads custom props, no scene-data access).
+    # the new file's preview activates.
     preview.remove_handlers()
-    if state._draw_handler_outliner is None:
-        try:
-            state._draw_handler_outliner = bpy.types.SpaceOutliner.draw_handler_add(
-                preview.draw_outliner_axis_indicators, (), 'WINDOW', 'POST_PIXEL')
-        except Exception as _exc:
-            support.note(_exc)
 
 
 # ── Orivot tier mutual-exclusion ───────────────────────────────────────────────
@@ -376,15 +369,6 @@ def register():
 
     bpy.types.VIEW3D_MT_object.append(menu_func)
     bpy.types.VIEW3D_MT_object_context_menu.append(context_menu_func)
-
-    # Outliner axis indicator: register immediately so it works without ever
-    # enabling preview (the 3D GPU handlers are lazy — only activated by preview).
-    if state._draw_handler_outliner is None:
-        try:
-            state._draw_handler_outliner = bpy.types.SpaceOutliner.draw_handler_add(
-                preview.draw_outliner_axis_indicators, (), 'WINDOW', 'POST_PIXEL')
-        except Exception as _exc:
-            support.note(_exc)
 
     props._register_props()
     if preview.depsgraph_update_handler not in bpy.app.handlers.depsgraph_update_post:

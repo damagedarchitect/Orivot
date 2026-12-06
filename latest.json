@@ -1,4 +1,4 @@
 {
   "version": "4.5.0",
-  "notes": "Free: Multi-Object snaps with an empty scope act on nothing. Paid editions: Repair Kit with Retopo Faces, switchable Object Health markers, all-or-nothing cut file export."
+  "notes": "Free: Multi-Object snaps with an empty scope act on nothing; the Outliner axis stripe is removed. Paid editions: Repair Kit with Retopo Faces and Remesh, one drawing per collection, switchable Object Health markers, all-or-nothing cut file export."
 }

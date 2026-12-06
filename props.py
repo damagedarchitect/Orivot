@@ -476,6 +476,10 @@ def _register_props():
         description="List of objects to affect"
     )
 
+    bpy.types.Scene.orivot_mo_custom_index = bpy.props.IntProperty(
+        name="Highlighted", default=0, min=0, options={'HIDDEN', 'SKIP_SAVE'},
+        description="Row highlighted in the custom list (not the Blender selection)")
+
     bpy.types.Scene.orivot_mo_target_collection = bpy.props.PointerProperty(
         name="Target Collection",
         type=bpy.types.Collection,
@@ -555,6 +559,7 @@ def _unregister_props():
         "orivot_mo_snap_mode",
         "orivot_mo_affect_target",
         "orivot_mo_custom_objects",
+        "orivot_mo_custom_index",
         "orivot_mo_target_collection",
         "orivot_mo_global_color",
         "orivot_front_axis",

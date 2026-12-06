@@ -3,8 +3,9 @@
 ## 4.5.0
 
 - **Multi-Object** snaps with an empty scope act on nothing. With no collection chosen, or an empty custom list, they used to move the active object's origin while the panel asked for a collection or objects.
-- The other 4.5.0 changes are in the paid editions. Pro: a Repair Kit under Object Health runs every mesh repair on the selection without a scan, with Retopo Faces (rebuilds a flat piece inside its own outline, so cut files do not change); Weld no longer joins closed parts that only touch. Basic: Object Health's red markers switch off at once. Pro: Named Groups keep names with commas; Scene Health fixes in one button. Fabricator: cut files are written all or nothing, and the cut list shows placed / unplaced parts.
-- Tested headless on Blender 4.5 LTS and 5.3 (275 tests each, every edition built and installed from its zip). No errors.
+- The **Outliner front-axis stripe** is removed. It scanned every object on each Outliner redraw and drew axis labels without object names over the Outliner's visibility toggles; the sidebar's Front row shows the active object's axis.
+- The other 4.5.0 changes are in the paid editions. Pro: a **Repair Kit** under Object Health runs every mesh repair on the selection without a scan, with Retopo Faces (rebuilds a flat piece inside its own outline, so cut files do not change), Seal Solid on selected holes, and **Remesh** (messy scanned, AI-generated or cloth meshes rebuilt as clean quads or triangles, with the surface area before and after); Weld no longer joins closed parts that only touch; Scene Health fixes in one button; Named Groups keep names with commas. Basic: Object Health's red markers switch off at once; the Multi-Object custom list scrolls and filters. Fabricator: one drawing per collection with a leave-out list each; cut files are written all or nothing, and the cut list shows placed / unplaced parts. New prices for Pro and Fabricator (see the README).
+- Tested headless on Blender 4.5 LTS and 5.3 (281 tests each, every edition built and installed from its zip). No errors.
 
 ## 4.4.0
 

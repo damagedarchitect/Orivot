@@ -38,14 +38,14 @@ FAB = RANK >= 3                         # Fabricator features available
 
 # Prices shown in the upgrade tooltips (4.3). Launch prices apply until LAUNCH_UNTIL
 # (inclusive, ISO date); after that the tooltips show the list price only.
-PRICE = {"BASIC": "AED 55 (about $15)", "PRO": "AED 145 (about $39)", "FAB": "AED 239 (about $65)"}
-LAUNCH_PRICE = {"PRO": "AED 125 (about $35)", "FAB": "AED 185 (about $50)"}
+PRICE = {"BASIC": "AED 55 (about $15)", "PRO": "AED 165 (about $45)", "FAB": "AED 275 (about $75)"}
+LAUNCH_PRICE = {"PRO": "AED 139 (about $38)", "FAB": "AED 219 (about $60)"}
 LAUNCH_UNTIL = "2026-12-31"
 
 
 def price_text(edition, today=None):
-    """Tooltip price line, e.g. 'AED 125 (about $35) launch price until 2026-12-31,
-    then AED 145 (about $39)'."""
+    """Tooltip price line, e.g. 'AED 139 (about $38) launch price until 2026-12-31,
+    then AED 165 (about $45)'."""
     import datetime
     lst = PRICE.get(edition, "")
     launch = LAUNCH_PRICE.get(edition)
