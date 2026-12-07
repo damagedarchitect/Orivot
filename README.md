@@ -74,7 +74,7 @@ Orivot comes in four editions. Each one contains everything in the edition below
 | Full-size installation templates, measurement schedules | | | | ✔ |
 | Drawings: plan / elevation / section with dimensions (DXF / SVG / PDF); one drawing per collection, each with its own leave-out list | | | | ✔ |
 | Schedules: areas, materials, lengths, board order (XLSX / CSV) | | | | ✔ |
-| **Price** | free | AED 55 (~$15) | AED 165 (~$45)<br>launch **AED 139 (~$38)** | AED 275 (~$75)<br>launch **AED 219 (~$60)** |
+| **Price** | free | AED 55 (~$15) | AED 165 (~$45) | AED 275 (~$75) |
 
 Launch prices last until 31 Dec 2026. An upgrade costs the difference between the two prices. Owners of 4.2.5 Pro get Fabricator.
 
